@@ -216,3 +216,18 @@ Test authentication, job management, resume uploads, candidate applications, rec
 ## Author
 
 Developed as a backend recruitment platform project using Node.js, Express.js, and MongoDB.
+## Project Submission – Elite Employment Hub
+
+**Live Backend URL:**  
+https://elite-employment-hub.onrender.com
+
+**GitHub Repository:**  
+https://github.com/NiraliPriti/elite-employment-hub
+
+**Postman Collection:**  
+`postman/Elite-Employment-Hub.postman_collection.json`
+
+### API Documentation
+The Postman collection is available in the `postman` folder of this repository. Import it into Postman to test the APIs.
+
+**Note:** The live URL is the backend API, not a frontend website. Use Postman to test its endpoints.
