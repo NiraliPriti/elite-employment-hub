@@ -1,7 +1,7 @@
 
 const Job = require("../models/Job");
 
-// Create a new job
+// 1. Create a new job
 exports.createJob = async (req, res) => {
   try {
     const {
@@ -16,13 +16,7 @@ exports.createJob = async (req, res) => {
     } = req.body;
 
     // Validate required fields
-    if (
-      !title ||
-      !company ||
-      !location ||
-      !description ||
-      !employmentType
-    ) {
+    if (!title || !company || !location || !description || !employmentType) {
       return res.status(400).json({
         message: "Please provide all required job details"
       });
@@ -54,7 +48,7 @@ exports.createJob = async (req, res) => {
 };
 
 
-// Get all active jobs
+// 2. Get all active jobs
 exports.getAllJobs = async (req, res) => {
   try {
     const jobs = await Job.find({ isActive: true })
@@ -74,7 +68,7 @@ exports.getAllJobs = async (req, res) => {
 };
 
 
-// Get a single job by ID
+// 3. Get a single job by ID
 exports.getJobById = async (req, res) => {
   try {
     const job = await Job.findOne({
@@ -100,7 +94,7 @@ exports.getJobById = async (req, res) => {
 };
 
 
-// Get jobs created by logged-in recruiter
+// 4. Get jobs created by logged-in recruiter
 exports.getMyJobs = async (req, res) => {
   try {
     const jobs = await Job.find({
@@ -114,6 +108,96 @@ exports.getMyJobs = async (req, res) => {
 
   } catch (error) {
     res.status(500).json({
+      message: error.message
+    });
+  }
+};
+
+
+// 5. Update a job
+exports.updateJob = async (req, res) => {
+  try {
+    const {
+      title,
+      company,
+      location,
+      description,
+      salary,
+      employmentType,
+      skills,
+      applicationDeadline,
+      isActive
+    } = req.body;
+
+    // Find job belonging to logged-in recruiter
+    const job = await Job.findOne({
+      _id: req.params.id,
+      recruiterId: req.user._id
+    });
+
+    if (!job) {
+      return res.status(404).json({
+        message: "Job not found or you are not authorized to update it"
+      });
+    }
+
+    // Update only the fields provided
+    const updates = {
+      title,
+      company,
+      location,
+      description,
+      salary,
+      employmentType,
+      skills,
+      applicationDeadline,
+      isActive
+    };
+
+    Object.keys(updates).forEach((key) => {
+      if (updates[key] !== undefined) {
+        job[key] = updates[key];
+      }
+    });
+
+    await job.save();
+
+    res.status(200).json({
+      message: "Job updated successfully",
+      job
+    });
+
+  } catch (error) {
+    res.status(400).json({
+      message: error.message
+    });
+  }
+};
+
+
+// 6. Delete a job
+exports.deleteJob = async (req, res) => {
+  try {
+    const job = await Job.findOne({
+      _id: req.params.id,
+      recruiterId: req.user._id
+    });
+
+    if (!job) {
+      return res.status(404).json({
+        message: "Job not found or you are not authorized to delete it"
+      });
+    }
+
+    // Permanently delete the job
+    await Job.deleteOne({ _id: job._id });
+
+    res.status(200).json({
+      message: "Job deleted successfully"
+    });
+
+  } catch (error) {
+    res.status(400).json({
       message: error.message
     });
   }

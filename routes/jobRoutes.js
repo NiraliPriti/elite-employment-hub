@@ -9,11 +9,15 @@ const {
   createJob,
   getAllJobs,
   getJobById,
-  getMyJobs
+  getMyJobs,
+  updateJob,
+  deleteJob
 } = require("../controllers/jobController");
 
 // Anyone can view all active jobs
 router.get("/", getAllJobs);
+
+
 
 // Recruiter can view their own jobs
 router.get(
@@ -29,6 +33,22 @@ router.post(
   authMiddleware,
   authorizeRoles("recruiter"),
   createJob
+);
+
+// Update job - only the owner recruiter
+router.put(
+  "/:id",
+  authMiddleware,
+  authorizeRoles("recruiter"),
+  updateJob
+);
+
+// Delete job - only the owner recruiter
+router.delete(
+  "/:id",
+  authMiddleware,
+  authorizeRoles("recruiter"),
+  deleteJob
 );
 
 // Anyone can view a particular active job

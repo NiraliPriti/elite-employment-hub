@@ -1,0 +1,2140 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/45865812-3184416a-7ad8-4fbd-988f-e052dd61ab5f?source=collection_link",
+    "_exporter_id": "45865812",
+    "_postman_id": "3184416a-7ad8-4fbd-988f-e052dd61ab5f",
+    "name": "Elite-Employee-Hub",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "name": "Post Resume",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "formdata": [
+                {
+                  "key": "resume",
+                  "src": [
+                    "/C:/Users/neha1/Downloads/example resume pdf for frooty.pdf"
+                  ],
+                  "type": "file"
+                }
+              ],
+              "mode": "formdata"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "resumes",
+                "upload"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/resumes/upload"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Resume uploaded successfully\",\n  \"resume\": {\n    \"userId\": \"6b191bc7be31b29cb62cc834\",\n    \"originalName\": \"Nirali Khalas - Node.js Developer Resume.pdf\",\n    \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796851136/elite-employment-hub/resumes/file_xs9z1k\",\n    \"publicId\": \"elite-employment-hub/resumes/file_xs9z1k\",\n    \"fileType\": \"application/pdf\",\n    \"fileSize\": 180518,\n    \"_id\": \"6b19c5c0aad095753a391078\",\n    \"createdAt\": \"2026-12-09T21:18:56.703Z\",\n    \"updatedAt\": \"2026-12-09T21:18:56.703Z\",\n    \"__v\": 0\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "483"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e3-gxOnyLB4TBoYCei7MAKzSwT+xXc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 21:18:56 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Post Resume",
+              "originalRequest": {
+                "body": {
+                  "formdata": [
+                    {
+                      "key": "resume",
+                      "src": [
+                        "/C:/Users/neha1/Downloads/Nirali Khalas - Node.js Developer Resume.pdf"
+                      ],
+                      "type": "file"
+                    }
+                  ],
+                  "mode": "formdata"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "resumes",
+                    "upload"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/resumes/upload"
+                }
+              },
+              "status": "Created"
+            }
+          ]
+        },
+        {
+          "name": "Get Resume",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "resumes",
+                "my-resumes"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/resumes/my-resumes"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"count\": 1,\n  \"resumes\": [\n    {\n      \"_id\": \"6b19c5c0aad095753a391078\",\n      \"userId\": \"6b191bc7be31b29cb62cc834\",\n      \"originalName\": \"Nirali Khalas - Node.js Developer Resume.pdf\",\n      \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796851136/elite-employment-hub/resumes/file_xs9z1k\",\n      \"publicId\": \"elite-employment-hub/resumes/file_xs9z1k\",\n      \"fileType\": \"application/pdf\",\n      \"fileSize\": 180518,\n      \"createdAt\": \"2026-12-09T21:18:56.703Z\",\n      \"updatedAt\": \"2026-12-09T21:18:56.703Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "455"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c7-AipmHu2XKcxjwbQttpSFwSZrOfI\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 21:20:05 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Get Resume",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "resumes",
+                    "my-resumes"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/resumes/my-resumes"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "name": "Delete Resume",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "resumes",
+                "6b19c5c0aad095753a391078"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/resumes/6b19c5c0aad095753a391078"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Resume deleted successfully\"\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "41"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"29-h8bBAYTH9firzrgLRo8eqwmBwCw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 21:23:29 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Delete Resume",
+              "originalRequest": {
+                "header": [],
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "resumes",
+                    "6b19c5c0aad095753a391078"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/resumes/6b19c5c0aad095753a391078"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Resume"
+    },
+    {
+      "item": [
+        {
+          "item": [
+            {
+              "name": "recruiter views applicants",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{json_web_token_17op}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "job",
+                    "6b194def372c4dc93875fb6b"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/job/6b194def372c4dc93875fb6b"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"jobTitle\": \"Junior Node Developer\",\n  \"count\": 1,\n  \"applications\": [\n    {\n      \"_id\": \"6b19d2c95b287a7c79461076\",\n      \"candidateId\": {\n        \"_id\": \"6b191bc7be31b29cb62cc834\",\n        \"name\": \"frooty\",\n        \"email\": \"frooty@example.com\"\n      },\n      \"jobId\": \"6b194def372c4dc93875fb6b\",\n      \"resumeId\": {\n        \"_id\": \"6b19d26c5b287a7c79461075\",\n        \"originalName\": \"example resume pdf for frooty.pdf\",\n        \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796854379/elite-employment-hub/resumes/file_n0kcih\",\n        \"fileType\": \"application/pdf\"\n      },\n      \"status\": \"Applied\",\n      \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n      \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n      \"updatedAt\": \"2026-12-09T22:14:33.494Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "609"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"261-3aX7P1WYxETz5PZfCyInjzSuG4Q\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 09 Dec 2026 22:30:07 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "name": "recruiter views applicants",
+                  "originalRequest": {
+                    "header": [],
+                    "method": "GET",
+                    "url": {
+                      "host": [
+                        "localhost"
+                      ],
+                      "path": [
+                        "api",
+                        "applications",
+                        "job",
+                        "6b194def372c4dc93875fb6b"
+                      ],
+                      "port": "5000",
+                      "protocol": "http",
+                      "raw": "http://localhost:5000/api/applications/job/6b194def372c4dc93875fb6b"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            },
+            {
+              "name": "application status update",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{json_web_token_17op}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"status\": \"Shortlisted\"\r\n}"
+                },
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "6b19d2c95b287a7c79461076",
+                    "status"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076/status"
+                }
+              },
+              "response": [
+                {
+                  "_postman_previewlanguage": "json",
+                  "body": "{\n  \"message\": \"Application status updated successfully\",\n  \"application\": {\n    \"_id\": \"6b19d2c95b287a7c79461076\",\n    \"candidateId\": \"6b191bc7be31b29cb62cc834\",\n    \"jobId\": \"6b194def372c4dc93875fb6b\",\n    \"resumeId\": \"6b19d26c5b287a7c79461075\",\n    \"status\": \"Shortlisted\",\n    \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n    \"updatedAt\": \"2026-12-09T22:34:27.087Z\",\n    \"__v\": 0\n  }\n}",
+                  "code": 200,
+                  "cookie": [],
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Access-Control-Allow-Origin",
+                      "value": "*"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "364"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"16c-bCzK/k2hdNfbmEVrml4B+4zacX4\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Wed, 09 Dec 2026 22:34:27 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "name": "application status update",
+                  "originalRequest": {
+                    "body": {
+                      "mode": "raw",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      },
+                      "raw": "{\r\n  \"status\": \"Shortlisted\"\r\n}"
+                    },
+                    "header": [],
+                    "method": "PATCH",
+                    "url": {
+                      "host": [
+                        "localhost"
+                      ],
+                      "path": [
+                        "api",
+                        "applications",
+                        "6b19d2c95b287a7c79461076",
+                        "status"
+                      ],
+                      "port": "5000",
+                      "protocol": "http",
+                      "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076/status"
+                    }
+                  },
+                  "status": "OK"
+                }
+              ]
+            }
+          ],
+          "name": "Recuiter"
+        },
+        {
+          "name": "Apply Job",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"resumeId\": \"6b19d26c5b287a7c79461075\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "6b194def372c4dc93875fb6b"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/applications/6b194def372c4dc93875fb6b"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Job application submitted successfully\",\n  \"application\": {\n    \"candidateId\": \"6b191bc7be31b29cb62cc834\",\n    \"jobId\": \"6b194def372c4dc93875fb6b\",\n    \"resumeId\": \"6b19d26c5b287a7c79461075\",\n    \"status\": \"Applied\",\n    \"_id\": \"6b19d2c95b287a7c79461076\",\n    \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n    \"updatedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"__v\": 0\n  }\n}",
+              "code": 201,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "359"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"167-7kjxgWvy7wDZ5Itwlj1Y5KkbcT4\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 22:14:33 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Apply Job",
+              "originalRequest": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"resumeId\": \"6b19d26c5b287a7c79461075\"\r\n}"
+                },
+                "header": [],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "6b194def372c4dc93875fb6b"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/6b194def372c4dc93875fb6b"
+                }
+              },
+              "status": "Created"
+            }
+          ]
+        },
+        {
+          "name": "get all my applications",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "my-applications"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/applications/my-applications"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"count\": 1,\n  \"applications\": [\n    {\n      \"_id\": \"6b19d2c95b287a7c79461076\",\n      \"candidateId\": \"6b191bc7be31b29cb62cc834\",\n      \"jobId\": {\n        \"_id\": \"6b194def372c4dc93875fb6b\",\n        \"title\": \"Junior Node Developer\",\n        \"company\": \"Elite Technologies\",\n        \"location\": \"Ahmedabad\",\n        \"description\": \"We are looking for a junior Node js developer with knowledge of Node Javascript, Spring Boot and MySQL.\",\n        \"salary\": \"3 LPA - 5 LPA\",\n        \"employmentType\": \"Full-time\",\n        \"skills\": [\n          \"Node\",\n          \"Mongodb\",\n          \"MySQL\",\n          \"REST API\"\n        ],\n        \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n        \"isActive\": true,\n        \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n        \"createdAt\": \"2026-12-09T12:47:43.109Z\",\n        \"updatedAt\": \"2026-12-09T12:47:43.109Z\",\n        \"__v\": 0\n      },\n      \"resumeId\": {\n        \"_id\": \"6b19d26c5b287a7c79461075\",\n        \"originalName\": \"example resume pdf for frooty.pdf\",\n        \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796854379/elite-employment-hub/resumes/file_n0kcih\",\n        \"fileType\": \"application/pdf\"\n      },\n      \"status\": \"Applied\",\n      \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n      \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n      \"updatedAt\": \"2026-12-09T22:14:33.494Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1028"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"404-MIRMLJEuIM1PSNb/3V6fJIEgV3w\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 22:16:53 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Get all applied job",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "my-applications"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/my-applications"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "name": "Get a single application",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "6b19d2c95b287a7c79461076"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"application\": {\n    \"_id\": \"6b19d2c95b287a7c79461076\",\n    \"candidateId\": \"6b191bc7be31b29cb62cc834\",\n    \"jobId\": {\n      \"_id\": \"6b194def372c4dc93875fb6b\",\n      \"title\": \"Junior Node Developer\",\n      \"company\": \"Elite Technologies\",\n      \"location\": \"Ahmedabad\",\n      \"description\": \"We are looking for a junior Node js developer with knowledge of Node Javascript, Spring Boot and MySQL.\",\n      \"salary\": \"3 LPA - 5 LPA\",\n      \"employmentType\": \"Full-time\",\n      \"skills\": [\n        \"Node\",\n        \"Mongodb\",\n        \"MySQL\",\n        \"REST API\"\n      ],\n      \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n      \"isActive\": true,\n      \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n      \"createdAt\": \"2026-12-09T12:47:43.109Z\",\n      \"updatedAt\": \"2026-12-09T12:47:43.109Z\",\n      \"__v\": 0\n    },\n    \"resumeId\": {\n      \"_id\": \"6b19d26c5b287a7c79461075\",\n      \"originalName\": \"example resume pdf for frooty.pdf\",\n      \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796854379/elite-employment-hub/resumes/file_n0kcih\",\n      \"fileType\": \"application/pdf\"\n    },\n    \"status\": \"Applied\",\n    \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n    \"updatedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"__v\": 0\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1015"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3f7-b+uSiJ/ZYKbxD2ItQdFhEdivHGk\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 22:20:33 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Get a single application",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "6b19d2c95b287a7c79461076"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        },
+        {
+          "name": "Verify as candidate",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{json_web_token_0wxr}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "applications",
+                "6b19d2c95b287a7c79461076"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076"
+            }
+          },
+          "response": [
+            {
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"application\": {\n    \"_id\": \"6b19d2c95b287a7c79461076\",\n    \"candidateId\": \"6b191bc7be31b29cb62cc834\",\n    \"jobId\": {\n      \"_id\": \"6b194def372c4dc93875fb6b\",\n      \"title\": \"Junior Node Developer\",\n      \"company\": \"Elite Technologies\",\n      \"location\": \"Ahmedabad\",\n      \"description\": \"We are looking for a junior Node js developer with knowledge of Node Javascript, Spring Boot and MySQL.\",\n      \"salary\": \"3 LPA - 5 LPA\",\n      \"employmentType\": \"Full-time\",\n      \"skills\": [\n        \"Node\",\n        \"Mongodb\",\n        \"MySQL\",\n        \"REST API\"\n      ],\n      \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n      \"isActive\": true,\n      \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n      \"createdAt\": \"2026-12-09T12:47:43.109Z\",\n      \"updatedAt\": \"2026-12-09T12:47:43.109Z\",\n      \"__v\": 0\n    },\n    \"resumeId\": {\n      \"_id\": \"6b19d26c5b287a7c79461075\",\n      \"originalName\": \"example resume pdf for frooty.pdf\",\n      \"fileUrl\": \"https://res.cloudinary.com/kgwbg38k/raw/upload/v1796854379/elite-employment-hub/resumes/file_n0kcih\",\n      \"fileType\": \"application/pdf\"\n    },\n    \"status\": \"Shortlisted\",\n    \"appliedAt\": \"2026-12-09T22:14:33.494Z\",\n    \"createdAt\": \"2026-12-09T22:14:33.494Z\",\n    \"updatedAt\": \"2026-12-09T22:34:27.087Z\",\n    \"__v\": 0\n  }\n}",
+              "code": 200,
+              "cookie": [],
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1019"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3fb-mtuih/7GzSs/1n7ZRFCQWKMFm2A\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 09 Dec 2026 22:38:03 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "name": "Verify as candidate",
+              "originalRequest": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "applications",
+                    "6b19d2c95b287a7c79461076"
+                  ],
+                  "port": "5000",
+                  "protocol": "http",
+                  "raw": "http://localhost:5000/api/applications/6b19d2c95b287a7c79461076"
+                }
+              },
+              "status": "OK"
+            }
+          ]
+        }
+      ],
+      "name": "Job Application"
+    },
+    {
+      "name": "api/auth/register",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"name\": \"Priti\",\r\n  \"email\": \"priti@example.com\",\r\n  \"password\": \"priti@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/register"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Registration successful\",\n  \"token\": \"{{json_web_token_05yy}}\",\n  \"user\": {\n    \"id\": \"6b1880683b8b385f12d94340\",\n    \"name\": \"frooty\",\n    \"email\": \"frooty@example.com\",\n    \"role\": \"candidate\"\n  }\n}",
+          "code": 201,
+          "cookie": [],
+          "header": [
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "354"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"162-YA+RHv1QwtniWf/GLFyoQoxZhj0\""
+            },
+            {
+              "key": "date",
+              "value": "Tue, 08 Dec 2026 22:10:48 GMT"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "keep-alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "api/auth/register",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"name\": \"frooty\",\r\n  \"email\": \"frooty@example.com\",\r\n  \"password\": \"frooty@12345\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/auth/register"
+            }
+          },
+          "status": "Created"
+        }
+      ]
+    },
+    {
+      "name": "Recruiter login",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"email\": \"frooty@example.com\",\r\n  \"password\": \"frooty@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/login"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"{{json_web_token_0xmr}}\",\n  \"user\": {\n    \"id\": \"6b187f8a3b8b385f12d9433d\",\n    \"name\": \"Nirali\",\n    \"email\": \"nirali@example.com\",\n    \"role\": \"candidate\"\n  }\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "access-control-allow-origin",
+              "value": "*"
+            },
+            {
+              "key": "content-type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "347"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"15b-TQjeeHVlfS1fsUEyxJI4rgO70yo\""
+            },
+            {
+              "key": "date",
+              "value": "Tue, 08 Dec 2026 22:22:30 GMT"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "keep-alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "recruiter login",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"email\": \"nirali@example.com\",\r\n  \"password\": \"Test@12345\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/auth/login"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "recruiter login",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"email\": \"frooty@example.com\",\r\n  \"password\": \"frooty@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/login"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Login successful\",\n  \"token\": \"{{json_web_token_09ze}}\",\n  \"user\": {\n    \"id\": \"6b191bc7be31b29cb62cc834\",\n    \"name\": \"frooty\",\n    \"email\": \"frooty@example.com\",\n    \"role\": \"candidate\"\n  }\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "347"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"15b-i5naayC+P3YCvlpFFfw3Vak1c1g\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 09:15:01 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "login api",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"email\": \"frooty@example.com\",\r\n  \"password\": \"frooty@12345\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/auth/login"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "Get api/user/profile",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_0wxr}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": ""
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "users",
+            "profile"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/users/profile"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Profile fetched successfully\",\n  \"user\": {\n    \"_id\": \"6b191bc7be31b29cb62cc834\",\n    \"name\": \"frooty\",\n    \"email\": \"frooty@example.com\",\n    \"role\": \"candidate\",\n    \"createdAt\": \"2026-12-09T09:13:43.191Z\",\n    \"updatedAt\": \"2026-12-09T09:13:43.191Z\",\n    \"__v\": 0\n  }\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "234"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"ea-5QYb+9fDEf6bfevY2aWKNhp9q0E\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 13:03:32 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "Get api/user/profile",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": ""
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "users",
+                "profile"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/users/profile"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "candidate login dashboard",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_0wxr}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "users",
+            "candidate",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/users/candidate/dashboard"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Welcome to Candidate Dashboard\",\n  \"user\": \"frooty\",\n  \"role\": \"candidate\"\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "79"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"4f-g6WoH0hOzBb+6CuyjiThV3EuDiA\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 11:07:42 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "get api/user/",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "users",
+                "candidate",
+                "dashboard"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/users/candidate/dashboard"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "recruiter dashboard",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_17op}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "users",
+            "recruiter",
+            "dashboard"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/users/recruiter/dashboard"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Welcome to Recruiter Dashboard\",\n  \"user\": \"Nirali\",\n  \"role\": \"recruiter\"\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "79"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"4f-JR/l1xbdAZA/4eb0Y1QPNzjgPmU\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 11:12:35 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "recruiter",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "users",
+                "recruiter",
+                "dashboard"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/users/recruiter/dashboard"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "create job api",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_17op}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"title\": \"Junior Java Developer\",\r\n  \"company\": \"Elite Technologies\",\r\n  \"location\": \"Ahmedabad\",\r\n  \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\r\n  \"salary\": \"3 LPA - 5 LPA\",\r\n  \"employmentType\": \"Full-time\",\r\n  \"skills\": [\r\n    \"Java\",\r\n    \"Spring Boot\",\r\n    \"MySQL\",\r\n    \"REST API\"\r\n  ],\r\n  \"applicationDeadline\": \"2027-01-15\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Job created successfully\",\n  \"job\": {\n    \"title\": \"Junior Java Developer\",\n    \"company\": \"Elite Technologies\",\n    \"location\": \"Ahmedabad\",\n    \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n    \"salary\": \"3 LPA - 5 LPA\",\n    \"employmentType\": \"Full-time\",\n    \"skills\": [\n      \"Java\",\n      \"Spring Boot\",\n      \"MySQL\",\n      \"REST API\"\n    ],\n    \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n    \"isActive\": true,\n    \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n    \"_id\": \"6b194def372c4dc93875fb6b\",\n    \"createdAt\": \"2026-12-09T12:47:43.109Z\",\n    \"updatedAt\": \"2026-12-09T12:47:43.109Z\",\n    \"__v\": 0\n  }\n}",
+          "code": 201,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "568"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"238-ZEV0osuhaJgdb6PeOyXzCei34CM\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 12:47:43 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "create job api",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"title\": \"Junior Java Developer\",\r\n  \"company\": \"Elite Technologies\",\r\n  \"location\": \"Ahmedabad\",\r\n  \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\r\n  \"salary\": \"3 LPA - 5 LPA\",\r\n  \"employmentType\": \"Full-time\",\r\n  \"skills\": [\r\n    \"Java\",\r\n    \"Spring Boot\",\r\n    \"MySQL\",\r\n    \"REST API\"\r\n  ],\r\n  \"applicationDeadline\": \"2027-01-15\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs"
+            }
+          },
+          "status": "Created"
+        }
+      ]
+    },
+    {
+      "name": "Get all Jobs",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"count\": 1,\n  \"jobs\": [\n    {6b194916372c4d\n      \"_id\": \"c93875fb6a\",\n      \"title\": \"Junior Java Developer\",\n      \"company\": \"Elite Technologies\",\n      \"location\": \"Ahmedabad\",\n      \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n      \"salary\": \"3 LPA - 5 LPA\",\n      \"employmentType\": \"Full-time\",\n      \"skills\": [\n        \"Java\",\n        \"Spring Boot\",\n        \"MySQL\",\n        \"REST API\"\n      ],\n      \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n      \"isActive\": true,\n      \"recruiterId\": {\n        \"_id\": \"6b191d28be31b29cb62cc835\",\n        \"name\": \"Nirali\",\n        \"email\": \"nirali@example.com\"\n      },\n      \"createdAt\": \"2026-12-09T12:27:02.171Z\",\n      \"updatedAt\": \"2026-12-09T12:27:02.171Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "597"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"255-nNEG+sPSJp2c+htW8rxyYcq5uDk\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 12:28:47 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "Get all Jobs",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "get particular job using job id",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            "6b194916372c4dc93875fb6a"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs/6b194916372c4dc93875fb6a"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"job\": {\n    \"_id\": \"6b194916372c4dc93875fb6a\",\n    \"title\": \"Junior Java Developer\",\n    \"company\": \"Elite Technologies\",\n    \"location\": \"Ahmedabad\",\n    \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n    \"salary\": \"3 LPA - 5 LPA\",\n    \"employmentType\": \"Full-time\",\n    \"skills\": [\n      \"Java\",\n      \"Spring Boot\",\n      \"MySQL\",\n      \"REST API\"\n    ],\n    \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n    \"isActive\": true,\n    \"recruiterId\": {\n      \"_id\": \"6b191d28be31b29cb62cc835\",\n      \"name\": \"Nirali\",\n      \"email\": \"nirali@example.com\"\n    },\n    \"createdAt\": \"2026-12-09T12:27:02.171Z\",\n    \"updatedAt\": \"2026-12-09T12:27:02.171Z\",\n    \"__v\": 0\n  }\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "584"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"248-U6D92aPFumuMRywveOWnSOXdF+k\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 12:50:21 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "get particular job",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "6b194916372c4dc93875fb6a"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs/6b194916372c4dc93875fb6a"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "get job created by recuiter",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_17op}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            "my-jobs"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs/my-jobs"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"count\": 2,\n  \"jobs\": [\n    {\n      \"_id\": \"6b194def372c4dc93875fb6b\",\n      \"title\": \"Junior Java Developer\",\n      \"company\": \"Elite Technologies\",\n      \"location\": \"Ahmedabad\",\n      \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n      \"salary\": \"3 LPA - 5 LPA\",\n      \"employmentType\": \"Full-time\",\n      \"skills\": [\n        \"Java\",\n        \"Spring Boot\",\n        \"MySQL\",\n        \"REST API\"\n      ],\n      \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n      \"isActive\": true,\n      \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n      \"createdAt\": \"2026-12-09T12:47:43.109Z\",\n      \"updatedAt\": \"2026-12-09T12:47:43.109Z\",\n      \"__v\": 0\n    },\n    {\n      \"_id\": \"6b194916372c4dc93875fb6a\",\n      \"title\": \"Junior Java Developer\",\n      \"company\": \"Elite Technologies\",\n      \"location\": \"Ahmedabad\",\n      \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n      \"salary\": \"3 LPA - 5 LPA\",\n      \"employmentType\": \"Full-time\",\n      \"skills\": [\n        \"Java\",\n        \"Spring Boot\",\n        \"MySQL\",\n        \"REST API\"\n      ],\n      \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n      \"isActive\": true,\n      \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n      \"createdAt\": \"2026-12-09T12:27:02.171Z\",\n      \"updatedAt\": \"2026-12-09T12:27:02.171Z\",\n      \"__v\": 0\n    }\n  ]\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "1068"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"42c-pb19Uowd64F/lPVOj667G9a9RYQ\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 13:12:27 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "get job created by recuiter",
+          "originalRequest": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "my-jobs"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs/my-jobs"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "Update job Put api",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_17op}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"salary\": \"₹7 LPA\",\r\n  \"location\": \"Ahmedabad\"\r\n}"
+        },
+        "header": [],
+        "method": "PUT",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            "6b198fbd34d793c5fd8f3f8c"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs/6b198fbd34d793c5fd8f3f8c"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Job updated successfully\",\n  \"job\": {\n    \"_id\": \"6b198fbd34d793c5fd8f3f8c\",\n    \"title\": \"Junior Java Developer\",\n    \"company\": \"Elite Technologies\",\n    \"location\": \"Ahmedabad\",\n    \"description\": \"We are looking for a junior Java developer with knowledge of Java, Spring Boot and MySQL.\",\n    \"salary\": \"₹7 LPA\",\n    \"employmentType\": \"Full-time\",\n    \"skills\": [\n      \"Java\",\n      \"Spring Boot\",\n      \"MySQL\",\n      \"REST API\"\n    ],\n    \"applicationDeadline\": \"2027-01-15T00:00:00.000Z\",\n    \"isActive\": true,\n    \"recruiterId\": \"6b191d28be31b29cb62cc835\",\n    \"createdAt\": \"2026-12-09T17:28:29.826Z\",\n    \"updatedAt\": \"2026-12-09T20:30:33.321Z\",\n    \"__v\": 0\n  }\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "563"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"233-O9EyFcELFOG3ykfgEIQJim4R5NA\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 20:30:33 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "Update job Put api",
+          "originalRequest": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"salary\": \"₹7 LPA\",\r\n  \"location\": \"Ahmedabad\"\r\n}"
+            },
+            "header": [],
+            "method": "PUT",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "6b198fbd34d793c5fd8f3f8c"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs/6b198fbd34d793c5fd8f3f8c"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "Delete job",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_17op}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "DELETE",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "jobs",
+            "6b198fbd34d793c5fd8f3f8c"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/jobs/6b198fbd34d793c5fd8f3f8c"
+        }
+      },
+      "response": [
+        {
+          "_postman_previewlanguage": "json",
+          "body": "{\n  \"message\": \"Job deleted successfully\"\n}",
+          "code": 200,
+          "cookie": [],
+          "header": [
+            {
+              "key": "X-Powered-By",
+              "value": "Express"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "38"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"26-jQsuEFTzs9zNSZBLz14vLAIoW8g\""
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 09 Dec 2026 20:33:48 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "name": "Delete Job",
+          "originalRequest": {
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "jobs",
+                "6b198fbd34d793c5fd8f3f8c"
+              ],
+              "port": "5000",
+              "protocol": "http",
+              "raw": "http://localhost:5000/api/jobs/6b198fbd34d793c5fd8f3f8c"
+            }
+          },
+          "status": "OK"
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "header": [],
+        "method": "GET",
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "User Profile",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"email\": \"nirali@example.com\",\r\n  \"password\": \"Nirali@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "users",
+            "profile"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/users/profile"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "recruiter login",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n  \"email\": \"nirali@example.com\",\r\n  \"password\": \"Nirali@12345\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "port": "5000",
+          "protocol": "http",
+          "raw": "http://localhost:5000/api/auth/login"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0wxr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_17op",
+      "secret": true
+    }
+  ]
+}
